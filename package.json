@@ -1,0 +1,19 @@
+{
+  "name": "activity-sentinel-sinusbot",
+  "version": "1.0.0",
+  "description": "SinusBot plugin for TeamSpeak 3 that tracks active vs. total user time and warns staff about suspicious joins",
+  "main": "activity-sentinel.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check activity-sentinel.js"
+  },
+  "keywords": [
+    "sinusbot",
+    "teamspeak",
+    "ts3",
+    "plugin",
+    "activity-tracker",
+    "moderation"
+  ],
+  "license": "GPL-3.0-or-later"
+}
