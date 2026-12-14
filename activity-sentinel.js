@@ -163,10 +163,10 @@ registerPlugin(
             },
             {
                 name: 'impersonationSimilarity',
-                title: 'Impersonation similarity threshold (0.50 - 0.99, default: 0.80)',
+                title: 'Impersonation similarity threshold in % (50 - 99, default: 80)',
                 type: 'number',
-                placeholder: '0.8',
-                default: 0.8
+                placeholder: '80',
+                default: 80
             },
             {
                 name: 'flagRapidReconnects',
@@ -281,6 +281,17 @@ registerPlugin(
             return num;
         }
 
+        function toSimilarityRatio(value, defaultPercent) {
+            var num = Number(value);
+            if (value === undefined || value === null || value === '' || isNaN(num)) {
+                return defaultPercent / 100;
+            }
+            if (num > 0 && num <= 1) {
+                return Math.min(0.99, Math.max(0.5, num));
+            }
+            return Math.min(99, Math.max(50, num)) / 100;
+        }
+
         function toStringList(value, fallback) {
             var list = [];
             if (Array.isArray(value)) {
@@ -348,7 +359,7 @@ registerPlugin(
             newUserMaxAgeHours: toNumber(config.newUserMaxAgeHours, 24, 0, 8760),
             flagImpersonation: toBool(config.flagImpersonation, true),
             protectedNicknames: toStringList(config.protectedNicknames, []),
-            impersonationSimilarity: toNumber(config.impersonationSimilarity, 0.8, 0.5, 0.99),
+            impersonationSimilarity: toSimilarityRatio(config.impersonationSimilarity, 80),
             flagRapidReconnects: toBool(config.flagRapidReconnects, true),
             rapidReconnectCount: toNumber(config.rapidReconnectCount, 4, 2, 100),
             rapidReconnectWindowMs: toNumber(config.rapidReconnectWindowSeconds, 120, 10, 3600) * 1000,

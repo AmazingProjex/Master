@@ -291,6 +291,11 @@ test('manifest registers correctly for TeamSpeak 3', () => {
     assert.equal(h.manifest.name, 'Activity Sentinel');
     assert.deepEqual(Array.from(h.manifest.backends), ['ts3']);
     assert.ok(Array.isArray(h.manifest.vars) && h.manifest.vars.length >= 20);
+    for (const v of h.manifest.vars) {
+        if (v.type === 'number' && v.default !== undefined) {
+            assert.ok(Number.isInteger(v.default), `Manifest number var "${v.name}" must use an integer default`);
+        }
+    }
 });
 
 test('tracks active time and total connected time separately across mute, deaf, away, idle, and AFK channels', () => {
@@ -459,7 +464,7 @@ test('detects nickname impersonation on join and on nickname change (including C
         protectedNicknames: ['ServerOwner'],
         flagNewOrGuestUsers: false,
         blacklistedKeywords: [],
-        impersonationSimilarity: 0.8,
+        impersonationSimilarity: 80,
         alertDeliveryMode: '0',
         alertCooldownSeconds: 0
     });
